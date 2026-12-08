@@ -1,0 +1,72 @@
+[
+  {
+    "code": "KFC-COM",
+    "title": "Vědecká komunikace",
+    "institution": "UPOL",
+    "lang": "cs",
+    "status": "active",
+    "description": "Psaní vědeckých článků, peer review, prezentace, postery, správa dat (FAIR), etika a AI ve vědě.",
+    "repo": "https://github.com/chemdatalab/KFC-COM",
+    "pages": "https://chemdatalab.github.io/KFC-COM/"
+  },
+  {
+    "code": "KFC-UOFCH_SAM",
+    "title": "Úvod do obecné a fyzikální chemie (SAM)",
+    "institution": "UPOL",
+    "lang": "cs",
+    "status": "planned",
+    "description": "Od částic a atomů přes nekovalentní interakce a dynamiku molekul po volnou energii a reakce.",
+    "repo": "https://github.com/chemdatalab/KFC-UOFCH_SAM",
+    "pages": "https://chemdatalab.github.io/KFC-UOFCH_SAM/"
+  },
+  {
+    "code": "MUNI-C3760-AI4StrucBio",
+    "title": "AI in Structural Bioinformatics (7-week)",
+    "institution": "MUNI",
+    "lang": "en",
+    "status": "planned",
+    "description": "Project-driven course covering structure prediction, protein language models, generative design, docking, and MD.",
+    "repo": "https://github.com/chemdatalab/MUNI-C3760-AI4StrucBio",
+    "pages": "https://chemdatalab.github.io/MUNI-C3760-AI4StrucBio/"
+  },
+  {
+    "code": "KFC-STBI",
+    "title": "Strukturní bioinformatika",
+    "institution": "UPOL",
+    "lang": "en",
+    "status": "planned",
+    "description": "Struktura biomolekul, databáze (PDB/PDBe-KB), určování a predikce struktur, interakce a komplexy.",
+    "repo": "https://github.com/chemdatalab/KFC-STBI",
+    "pages": "https://chemdatalab.github.io/KFC-STBI/"
+  },
+  {
+    "code": "KFC-DD",
+    "title": "Drug Design",
+    "institution": "UPOL",
+    "lang": "en",
+    "status": "planned",
+    "description": "Racionální návrh léčiv, databáze, cílové struktury, molekulární dokování, farmakofory a retrosyntéza.",
+    "repo": "https://github.com/chemdatalab/KFC-DD",
+    "pages": "https://chemdatalab.github.io/KFC-DD/"
+  },
+  {
+    "code": "KFC-FC1",
+    "title": "Fyzikální chemie 1",
+    "institution": "UPOL",
+    "lang": "cs",
+    "status": "planned",
+    "description": "Stavba hmoty, záření, soubory atomů, chemická termodynamika a rovnováhy.",
+    "repo": "https://github.com/chemdatalab/KFC-FC1",
+    "pages": "https://chemdatalab.github.io/KFC-FC1/"
+  },
+  {
+    "code": "KFC-BIN",
+    "title": "Bioinformatika",
+    "institution": "UPOL",
+    "lang": "cs",
+    "status": "planned",
+    "description": "Sekvence, genomy, fylogenetická analýza, homologní modelování a strojové učení v bioinformatice.",
+    "repo": "https://github.com/chemdatalab/KFC-BIN",
+    "pages": "https://chemdatalab.github.io/KFC-BIN/"
+  }
+]

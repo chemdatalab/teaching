@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Výuka — Chemical Data Lab @ KFC PřF UPOL</title>
+<style>
+  :root {
+    --upol-blue: #006BAB;
+    --upol-slate: #44546A;
+    --upol-gray: #6C6D70;
+    --upol-light: #E7E6E6;
+    --upol-surface: #F5F8FA;
+    --upol-accent: #ED7D31;
+    --upol-green: #70AD47;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Calibri', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f7f9fb;
+    color: #1f2933;
+    line-height: 1.5;
+  }
+  header {
+    background: var(--upol-blue);
+    color: #fff;
+    border-bottom: 5px solid var(--upol-accent);
+    padding: 32px 20px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header nav a {
+    color: #e6f2fa;
+    text-decoration: none;
+    font-size: 14px;
+    margin-right: 16px;
+  }
+  header nav a:hover { text-decoration: underline; }
+  header h1 { margin: 8px 0 4px 0; font-size: 34px; }
+  header p { margin: 0; color: #e6f2fa; font-size: 17px; }
+  main { max-width: 1080px; margin: 28px auto 48px auto; padding: 0 20px; }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    border: 1px solid var(--upol-blue);
+    background: #fff;
+    color: var(--upol-blue);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--upol-blue);
+    color: #fff;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #dde4eb;
+    border-top: 4px solid var(--upol-blue);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--upol-surface);
+    color: var(--upol-slate);
+    border: 1px solid #d5dce2;
+  }
+  .badge-active {
+    background: #eef7ea;
+    color: #2f6b1b;
+    border-color: #b7ddb0;
+  }
+  .card h2 {
+    margin: 4px 0 6px 0;
+    font-size: 20px;
+    color: var(--upol-blue);
+  }
+  .card p {
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    color: #3e4c59;
+  }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--upol-blue);
+    color: var(--upol-blue);
+  }
+  .btn-primary { background: var(--upol-blue); color: #fff; }
+  footer {
+    max-width: 1080px;
+    margin: 0 auto 36px auto;
+    padding: 0 20px;
+    font-size: 14px;
+    color: var(--upol-gray);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="https://chemdatalab.github.io/">← Chemical Data Lab</a>
+      <a href="https://pocitacovachemie.cz/">Počítačová chemie</a>
+      <a href="https://github.com/chemdatalab">GitHub organizace</a>
+    </nav>
+    <h1>Otevřené výukové materiály (Teaching Hub)</h1>
+    <p>Jednotná sada přednášek (Marp HTML / PDF / PPTX), cvičení a interaktivních appletů · doc. RNDr. Karel Berka, Ph.D.</p>
+  </div>
+</header>
+<main>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Všechny kurzy</button>
+    <button class="filter-btn" data-filter="UPOL">UPOL</button>
+    <button class="filter-btn" data-filter="MUNI">MUNI</button>
+    <button class="filter-btn" data-filter="cs">Česky</button>
+    <button class="filter-btn" data-filter="en">English</button>
+  </div>
+  <div id="course-grid" class="grid"></div>
+</main>
+<footer>
+  Přednášky a texty: CC BY 4.0 · Kód a notebooky: MIT · Katedra fyzikální chemie, PřF UP v Olomouci
+</footer>
+<script>
+const FALLBACK_COURSES = [
+  {"code":"KFC-COM","title":"Vědecká komunikace","institution":"UPOL","lang":"cs","status":"active","description":"Psaní vědeckých článků, peer review, prezentace, postery, správa dat (FAIR), etika a AI ve vědě.","repo":"https://github.com/chemdatalab/KFC-COM","pages":"https://chemdatalab.github.io/KFC-COM/"},
+  {"code":"KFC-UOFCH_SAM","title":"Úvod do obecné a fyzikální chemie (SAM)","institution":"UPOL","lang":"cs","status":"planned","description":"Od částic a atomů přes nekovalentní interakce a dynamiku molekul po volnou energii a reakce.","repo":"https://github.com/chemdatalab/KFC-UOFCH_SAM","pages":"https://chemdatalab.github.io/KFC-UOFCH_SAM/"},
+  {"code":"MUNI-C3760-AI4StrucBio","title":"AI in Structural Bioinformatics (7-week)","institution":"MUNI","lang":"en","status":"planned","description":"Project-driven course covering structure prediction, protein language models, generative design, docking, and MD.","repo":"https://github.com/chemdatalab/MUNI-C3760-AI4StrucBio","pages":"https://chemdatalab.github.io/MUNI-C3760-AI4StrucBio/"},
+  {"code":"KFC-STBI","title":"Strukturní bioinformatika","institution":"UPOL","lang":"en","status":"planned","description":"Struktura biomolekul, databáze (PDB/PDBe-KB), určování a predikce struktur, interakce a komplexy.","repo":"https://github.com/chemdatalab/KFC-STBI","pages":"https://chemdatalab.github.io/KFC-STBI/"},
+  {"code":"KFC-DD","title":"Drug Design","institution":"UPOL","lang":"en","status":"planned","description":"Racionální návrh léčiv, databáze, cílové struktury, molekulární dokování, farmakofory a retrosyntéza.","repo":"https://github.com/chemdatalab/KFC-DD","pages":"https://chemdatalab.github.io/KFC-DD/"},
+  {"code":"KFC-FC1","title":"Fyzikální chemie 1","institution":"UPOL","lang":"cs","status":"planned","description":"Stavba hmoty, záření, soubory atomů, chemická termodynamika a rovnováhy.","repo":"https://github.com/chemdatalab/KFC-FC1","pages":"https://chemdatalab.github.io/KFC-FC1/"},
+  {"code":"KFC-BIN","title":"Bioinformatika","institution":"UPOL","lang":"cs","status":"planned","description":"Sekvence, genomy, fylogenetická analýza, homologní modelování a strojové učení v bioinformatice.","repo":"https://github.com/chemdatalab/KFC-BIN","pages":"https://chemdatalab.github.io/KFC-BIN/"}
+];
+
+let allCourses = FALLBACK_COURSES;
+let currentFilter = 'all';
+
+function render() {
+  const grid = document.getElementById('course-grid');
+  const filtered = allCourses.filter(c => {
+    if (currentFilter === 'all') return true;
+    return c.institution === currentFilter || c.lang === currentFilter;
+  });
+  grid.innerHTML = filtered.map(c => {
+    const statusLabel = c.status === 'active' ? 'Aktivní' : 'Připravuje se';
+    const statusCls = c.status === 'active' ? 'badge badge-active' : 'badge';
+    return `
+      <article class="card">
+        <div>
+          <div class="meta">
+            <span class="badge">${c.code}</span>
+            <span class="badge">${c.institution}</span>
+            <span class="badge">${c.lang.toUpperCase()}</span>
+            <span class="${statusCls}">${statusLabel}</span>
+          </div>
+          <h2>${c.title}</h2>
+          <p>${c.description}</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="${c.pages}">Web kurzu</a>
+          <a class="btn" href="${c.repo}">GitHub</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+fetch('courses.json')
+  .then(r => r.ok ? r.json() : FALLBACK_COURSES)
+  .then(data => { allCourses = data; render(); })
+  .catch(() => render());
+</script>
+</body>
+</html>
