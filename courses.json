@@ -60,6 +60,16 @@
     "pages": "https://chemdatalab.github.io/KFC-FC1/"
   },
   {
+    "code": "KFC-FCHX",
+    "title": "Overview of Physical Chemistry (FCHX)",
+    "institution": "UPOL",
+    "lang": "en",
+    "status": "active",
+    "description": "Flipped-classroom review of physical chemistry: states of matter, thermodynamics, phase and chemical equilibria, electrochemistry, kinetics, and colloids.",
+    "repo": "https://github.com/chemdatalab/KFC-FCHX",
+    "pages": "https://chemdatalab.github.io/KFC-FCHX/"
+  },
+  {
     "code": "KFC-BIN",
     "title": "Bioinformatika",
     "institution": "UPOL",
