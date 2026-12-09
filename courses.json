@@ -34,7 +34,7 @@
     "title": "Strukturní bioinformatika",
     "institution": "UPOL",
     "lang": "en",
-    "status": "planned",
+    "status": "active",
     "description": "Struktura biomolekul, databáze (PDB/PDBe-KB), určování a predikce struktur, interakce a komplexy.",
     "repo": "https://github.com/chemdatalab/KFC-STBI",
     "pages": "https://chemdatalab.github.io/KFC-STBI/"
